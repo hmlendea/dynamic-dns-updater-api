@@ -18,9 +18,9 @@ namespace DynamicDnsUpdater.API.ArchitectureTests
             XDocument project = XDocument.Load(
                 Path.Combine(TestContext.CurrentContext.TestDirectory, "Production.csproj"));
             string[] references = project.Descendants()
-                .Where(element => element.Name.LocalName is "ProjectReference" or "PackageReference"
+                .Where(static element => element.Name.LocalName is "ProjectReference" or "PackageReference"
                     or "Reference")
-                .Select(element => (string?)element.Attribute("Include") ?? string.Empty)
+                .Select(static element => (string?)element.Attribute("Include") ?? string.Empty)
                 .ToArray();
 
             Assert.That(references, Is.Not.Empty, "The production reference check must inspect references.");
@@ -37,7 +37,7 @@ namespace DynamicDnsUpdater.API.ArchitectureTests
 
             Assert.That(references, Is.Not.Empty);
             Assert.That(
-                references.Select(reference => reference.Name ?? string.Empty).Where(IsTestReference),
+                references.Select(static reference => reference.Name ?? string.Empty).Where(IsTestReference),
                 Is.Empty,
                 "Production assembly references must remain independent of testing infrastructure.");
         }
@@ -49,7 +49,7 @@ namespace DynamicDnsUpdater.API.ArchitectureTests
                 Path.Combine(TestContext.CurrentContext.TestDirectory, "Production.csproj"));
 
             Assert.That(
-                project.Descendants().Where(element =>
+                project.Descendants().Where(static element =>
                     string.Equals(element.Name.LocalName, "InternalsVisibleTo", StringComparison.Ordinal) ||
                     ((string?)element.Attribute("Include"))?.Contains(
                         nameof(InternalsVisibleToAttribute), StringComparison.Ordinal) is true),

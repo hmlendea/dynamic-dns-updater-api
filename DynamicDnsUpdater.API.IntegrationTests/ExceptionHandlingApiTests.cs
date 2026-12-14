@@ -32,7 +32,7 @@ namespace DynamicDnsUpdater.API.IntegrationTests
             string expectedMessage)
         {
             TestHost.DnsRecordServiceMock
-                .Setup(service => service.Update(
+                .Setup(static service => service.Update(
                     ApiRequestFactory.DomainName,
                     ApiRequestFactory.IpAddress,
                     ApiRequestFactory.Provider))
@@ -50,7 +50,7 @@ namespace DynamicDnsUpdater.API.IntegrationTests
                 expectedCode,
                 expectedMessage);
             TestHost.DnsRecordServiceMock.Verify(
-                service => service.Update(
+                static service => service.Update(
                     ApiRequestFactory.DomainName,
                     ApiRequestFactory.IpAddress,
                     ApiRequestFactory.Provider),

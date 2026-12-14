@@ -38,6 +38,30 @@ namespace DynamicDnsUpdater.API.UnitTests.Service.Models
             Assert.That(result, Is.Null);
         }
 
+        [Test]
+        public void GivenEmptyString_WhenCallingFromString_ThenReturnsNull()
+        {
+            DnsProvider result = DnsProvider.FromString("");
+
+            Assert.That(result, Is.Null);
+        }
+
+        [Test]
+        public void GivenWhitespaceString_WhenCallingFromString_ThenReturnsNull()
+        {
+            DnsProvider result = DnsProvider.FromString("   ");
+
+            Assert.That(result, Is.Null);
+        }
+
+        [Test]
+        public void GivenNullString_WhenCallingFromString_ThenThrowsArgumentNullException()
+        {
+            Assert.That(
+                static () => DnsProvider.FromString(null),
+                Throws.InstanceOf<ArgumentNullException>());
+        }
+
         // ── ToString ───────────────────────────────────────────────────
 
         [Test]
@@ -98,6 +122,28 @@ namespace DynamicDnsUpdater.API.UnitTests.Service.Models
             bool result = DnsProvider.Gandi.Equals((object)null);
 
             Assert.That(result, Is.False);
+        }
+
+        [Test]
+        public void GivenNullAndProvider_WhenUsingEqualityOperator_ThenThrowsNullReferenceException()
+        {
+            DnsProvider provider = DnsProvider.Gandi;
+
+            // provider == null calls provider.Equals(null) which returns false
+            Assert.That(provider == null, Is.False);
+            // null == provider calls null.Equals(provider) which throws NullReferenceException
+            Assert.That(() => null == provider, Throws.InstanceOf<NullReferenceException>());
+        }
+
+        [Test]
+        public void GivenNullAndProvider_WhenUsingInequalityOperator_ThenReturnsTrue()
+        {
+            DnsProvider provider = DnsProvider.Gandi;
+
+            // provider != null calls provider.Equals(null) which returns false, so !false = true
+            Assert.That(provider != null);
+            // null != provider calls null.Equals(provider) which throws NullReferenceException
+            Assert.That(() => null != provider, Throws.InstanceOf<NullReferenceException>());
         }
 
         [Test]

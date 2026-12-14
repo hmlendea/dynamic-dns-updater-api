@@ -311,7 +311,7 @@ namespace DynamicDnsUpdater.API.IntegrationTests
 
         private void ConfigureSuccessfulUpdate()
             => TestHost.DnsRecordServiceMock
-                .Setup(service => service.Update(
+                .Setup(static service => service.Update(
                     ApiRequestFactory.DomainName,
                     ApiRequestFactory.IpAddress,
                     ApiRequestFactory.Provider))
@@ -320,7 +320,7 @@ namespace DynamicDnsUpdater.API.IntegrationTests
         private void VerifyOneServiceInvocation()
         {
             TestHost.DnsRecordServiceMock.Verify(
-                service => service.Update(
+                static service => service.Update(
                     ApiRequestFactory.DomainName,
                     ApiRequestFactory.IpAddress,
                     ApiRequestFactory.Provider),

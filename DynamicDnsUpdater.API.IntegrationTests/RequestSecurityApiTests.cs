@@ -320,7 +320,7 @@ namespace DynamicDnsUpdater.API.IntegrationTests
         private async Task AssertRequestSucceedsAsync(HttpRequestMessage request)
         {
             TestHost.DnsRecordServiceMock
-                .Setup(service => service.Update(
+                .Setup(static service => service.Update(
                     It.IsAny<string>(),
                     It.IsAny<string>(),
                     It.IsAny<string>()))
@@ -330,7 +330,7 @@ namespace DynamicDnsUpdater.API.IntegrationTests
 
             await ApiResponseAssertions.AssertSuccessAsync(response);
             TestHost.DnsRecordServiceMock.Verify(
-                service => service.Update(
+                static service => service.Update(
                     ApiRequestFactory.DomainName,
                     ApiRequestFactory.IpAddress,
                     ApiRequestFactory.Provider),

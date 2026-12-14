@@ -291,7 +291,7 @@ namespace DynamicDnsUpdater.API.IntegrationTests
 
         private void ConfigureSuccessfulUpdates()
             => TestHost.DnsRecordServiceMock
-                .Setup(service => service.Update(
+                .Setup(static service => service.Update(
                     It.IsAny<string>(),
                     It.IsAny<string>(),
                     It.IsAny<string>()))
@@ -300,7 +300,7 @@ namespace DynamicDnsUpdater.API.IntegrationTests
         private void VerifyOneServiceInvocation()
         {
             TestHost.DnsRecordServiceMock.Verify(
-                service => service.Update(
+                static service => service.Update(
                     It.IsAny<string>(),
                     It.IsAny<string>(),
                     It.IsAny<string>()),
@@ -311,7 +311,7 @@ namespace DynamicDnsUpdater.API.IntegrationTests
         private void VerifyTwoServiceInvocations()
         {
             TestHost.DnsRecordServiceMock.Verify(
-                service => service.Update(
+                static service => service.Update(
                     It.IsAny<string>(),
                     It.IsAny<string>(),
                     It.IsAny<string>()),
