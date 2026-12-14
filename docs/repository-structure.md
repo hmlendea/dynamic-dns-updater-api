@@ -11,7 +11,6 @@ dynamic-dns-updater-api/
 ├── LICENSE
 ├── PRIVACY.md
 ├── README.md
-├── release.sh
 ├── SECURITY.md
 ├── docs/                          # Generated documentation
 │   ├── INDEX.md
@@ -111,7 +110,6 @@ dynamic-dns-updater-api/
 | File | Purpose |
 |------|---------|
 | `appsettings.json` | Base configuration (API keys, logging settings) — uses placeholders for secrets |
-| `release.sh` | Release script that downloads and executes a shared deployment script |
 
 ## Naming Conventions
 
