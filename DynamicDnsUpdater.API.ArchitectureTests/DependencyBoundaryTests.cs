@@ -100,7 +100,7 @@ namespace DynamicDnsUpdater.API.ArchitectureTests
         [Test]
         public void GivenProductionAssemblies_WhenLoadingArchitecture_ThenTestTypesAreExcluded()
             => Assert.That(
-                ProductionArchitecture.Model.Types.Select(type => type.FullName),
+                ProductionArchitecture.Model.Types.Select(static type => type.FullName),
                 Is.Not.Empty.And.None.Contains("Tests"));
     }
 }
