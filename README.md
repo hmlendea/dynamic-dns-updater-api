@@ -151,15 +151,7 @@ dotnet test DynamicDnsUpdater.API.slnx
 
 ### Release
 
-The repository includes `release.sh`, which delegates to the upstream deployment script used by the project maintainer.
-
-```bash
-bash ./release.sh 1.0.0
-```
-
-This script downloads and executes an external release helper from `https://raw.githubusercontent.com/hmlendea/deployment-scripts/master/release/dotnet/10.0.sh`.
-
-**Note:** Piping into `bash` is an intensely controversial topic. Please review any external scripts before running them in your environment!
+Releases are automated through the [GitHub Release workflow](.github/workflows/github-release.yml). When a release is published on GitHub, the workflow builds the project and publishes the release assets.
 
 ### Dependencies
 
@@ -176,6 +168,7 @@ This script downloads and executes an external release helper from `https://raw.
 | Workflow | Purpose | What it does |
 |----------|---------|--------------|
 | [dotnet.yml](https://github.com/hmlendea/dynamic-dns-updater-api/blob/master/.github/workflows/dotnet.yml) | .NET validation | Runs the repository's automated .NET workflow. |
+| [github-release.yml](https://github.com/hmlendea/dynamic-dns-updater-api/blob/master/.github/workflows/github-release.yml) | GitHub Release | Builds and publishes release assets when a release is published. |
 
 ## 🗂️ Project Structure
 
