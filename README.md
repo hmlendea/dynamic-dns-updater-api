@@ -169,6 +169,7 @@ Releases are automated through the [GitHub Release workflow](.github/workflows/g
 |----------|---------|--------------|
 | [dotnet.yml](https://github.com/hmlendea/dynamic-dns-updater-api/blob/master/.github/workflows/dotnet.yml) | .NET validation | Runs the repository's automated .NET workflow. |
 | [github-release.yml](https://github.com/hmlendea/dynamic-dns-updater-api/blob/master/.github/workflows/github-release.yml) | GitHub Release | Builds and publishes release assets when a release is published. |
+| [security.yml](https://github.com/hmlendea/dynamic-dns-updater-api/blob/master/.github/workflows/security.yml) | Security Scan | Runs CodeQL analysis and checks for vulnerable packages. |
 
 ## 🗂️ Project Structure
 
